@@ -1,13 +1,5 @@
-"""
-Name: Noel Jake Bernal
-Section: IV-BSIT A
-Activity: P3 - Student Record Manager
-Date: November 27, 2026
-"""
-
 
 #set & lists
-
 def add_student(students_list, unique_names_set):
     """
     Adds a student name to the records.
@@ -29,8 +21,6 @@ def add_student(students_list, unique_names_set):
     students_list.append(name)
     unique_names_set.add(name.lower())
     print(f"Success: Student '{name}' successfully added!")
-
-    t(f"Success: Student '{name}' successfully added!")
 
 
 def remove_student(students_list, unique_names_set):
@@ -87,7 +77,6 @@ def search_student(students_list):
         print(f"No students found matching '{query}'.")
 
 
-
 def display_all_students(students_list):
     """
     Displays all students in alphabetical order, numbered, with total count.
@@ -123,13 +112,14 @@ def show_menu():
     print("5. Exit")
     print("=" * 45)
 
-def main()
 
-     # List: used to store ordered names for sorting and display
+def main():
+    # List: used to store ordered names for sorting and display
     students_list = []
     # Set: used for efficient, fast duplicate detection
     unique_names_set = set()
-      while True:
+
+    while True:
         show_menu()
         choice = input("Enter choice (1-5): ").strip()
 
@@ -151,7 +141,6 @@ def main()
 if __name__ == "__main__":
     main()
 
-    
 # ==============================================================================
 # DIFFERENCE BETWEEN A LIST AND A SET:
 # A list in Python is an ordered, indexed collection that allows duplicate values 
