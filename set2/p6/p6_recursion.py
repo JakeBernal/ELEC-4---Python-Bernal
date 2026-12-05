@@ -1,3 +1,4 @@
+
 """
 Name: Noel Jake Bernal
 Section: IV-BSIT A
@@ -6,32 +7,56 @@ Date: December 6, 2026
 """
 
 
-# Base case: TODO - describe base case
-# Recursive call: TODO - describe recursive call
+# Base case: If n is 0 or 1, return 1.
+# Recursive call: Multiply n by factorial(n - 1).
 def factorial(n):
-    # TODO: Implement recursive factorial (no loops allowed)
-    pass
+    if n == 0 or n == 1:
+        return 1
+
+    return n * factorial(n - 1)
 
 
-# Base case: TODO - describe base case
-# Recursive call: TODO - describe recursive call
+# Base case: If n is 0, return 0.
+#              If n is 1, return 1.
+# Recursive call: Add fibonacci(n - 1) and fibonacci(n - 2).
 def fibonacci(n):
-    # TODO: Implement recursive Fibonacci (no loops allowed)
-    pass
+    if n == 0:
+        return 0
+
+    if n == 1:
+        return 1
+
+    return fibonacci(n - 1) + fibonacci(n - 2)
 
 
-# Base case: TODO - describe base case
-# Recursive call: TODO - describe recursive call
+# Base case: If n is 0, return 0.
+# Recursive call: Add n to sum_numbers(n - 1).
 def sum_numbers(n):
-    # TODO: Implement recursive sum from 1 to n (no loops allowed)
-    pass
+    if n == 0:
+        return 0
+
+    return n + sum_numbers(n - 1)
 
 
-# Base case: TODO - describe base case
-# Recursive call: TODO - describe recursive call
+# Base case: If the list is empty, return False.
+#              If the first item matches the target, return True.
+# Recursive call: Search the remaining list.
 def search(items, target):
-    # TODO: Implement recursive list search returning True/False (no loops allowed)
-    pass
+    if len(items) == 0:
+        return False
+
+    if items[0] == target:
+        return True
+
+    return search(items[1:], target)
+
+
+# Recursively creates the first n Fibonacci terms.
+def fibonacci_sequence(n):
+    if n == 0:
+        return []
+
+    return fibonacci_sequence(n - 1) + [fibonacci(n - 1)]
 
 
 def show_menu():
@@ -53,20 +78,56 @@ def main():
         choice = input("Choose a function (1-5): ").strip()
 
         if choice == "1":
-            # TODO: Get n from user and print factorial(n)
-            pass
+            try:
+                n = int(input("Enter a number: "))
+
+                if n < 0:
+                    print("Please enter a non-negative number.")
+                else:
+                    print("Factorial:", factorial(n))
+
+            except ValueError:
+                print("Invalid input. Please enter an integer.")
+
         elif choice == "2":
-            # TODO: Get n from user, display first n terms, and print nth Fibonacci number
-            pass
+            try:
+                n = int(input("Enter the number of terms: "))
+
+                if n < 1:
+                    print("Please enter a number greater than 0.")
+                else:
+                    sequence = fibonacci_sequence(n)
+
+                    print("Fibonacci Sequence:", sequence)
+                    print("Nth Fibonacci Number:", fibonacci(n - 1))
+
+            except ValueError:
+                print("Invalid input. Please enter an integer.")
+
         elif choice == "3":
-            # TODO: Get n from user and print sum_numbers(n)
-            pass
+            try:
+                n = int(input("Enter a number: "))
+
+                if n < 0:
+                    print("Please enter a non-negative number.")
+                else:
+                    print("Sum from 1 to", n, ":", sum_numbers(n))
+
+            except ValueError:
+                print("Invalid input. Please enter an integer.")
+
         elif choice == "4":
-            # TODO: Get list items and target from user, then print search(items, target)
-            pass
+            items = input("Enter list items separated by commas: ").split(",")
+            items = [item.strip() for item in items]
+
+            target = input("Enter the item to search: ").strip()
+
+            print("Search Result:", search(items, target))
+
         elif choice == "5":
             print("Exiting Recursion Toolkit. Goodbye!")
             break
+
         else:
             print("Invalid choice. Please select 1-5.")
 
