@@ -1,3 +1,4 @@
+
 """
 Name: Noel Jake Bernal
 Section: IV-BSIT A
@@ -13,33 +14,57 @@ FILE_PATH = os.path.join(BASE_DIR, "students.txt")
 
 def load_records():
     """
-    Loads existing student records from students.txt using `with open(...)`.
+    Loads existing student records from students.txt.
     Returns an empty list if the file does not exist yet.
     """
     records = []
-    # TODO: Use try/except FileNotFoundError and `with open(FILE_PATH, "r")`
-    #       to read each line (id|name|section|average) into `records`.
+
+    try:
+        with open(FILE_PATH, "r") as file:
+            for line in file:
+                line = line.strip()
+
+                if line:
+                    records.append(line.split("|"))
+
+    except FileNotFoundError:
+        pass
+
     return records
 
 
 def save_records(records):
     """
-    Saves all student records to students.txt (one student per line)
-    using `with open(...)`.
+    Saves all student records to students.txt.
     """
-    # TODO: Open FILE_PATH in write mode ("w") and write each record on its own line.
-    pass
+    with open(FILE_PATH, "w") as file:
+        for record in records:
+            file.write("|".join(record) + "\n")
 
 
 def add_student(records):
     """
-    Prompts for student ID, full name, course/section, and general average.
-    Validates numeric input with exception handling and saves to file.
+    Adds a new student record and saves it to the file.
     """
     print("\n--- Add Student Record ---")
-    # TODO: Get inputs, validate average with try/except ValueError,
-    #       append to `records`, and call save_records(records).
-    pass
+
+    student_id = input("Enter Student ID: ").strip()
+    name = input("Enter Full Name: ").strip()
+    section = input("Enter Course/Section: ").strip()
+
+    try:
+        average = float(input("Enter General Average: "))
+
+    except ValueError:
+        print("Invalid average. Please enter a number.")
+        return
+
+    record = [student_id, name, section, str(average)]
+
+    records.append(record)
+    save_records(records)
+
+    print("Student record added successfully!")
 
 
 def display_all(records):
@@ -47,8 +72,16 @@ def display_all(records):
     Displays all stored student records.
     """
     print("\n--- All Student Records ---")
-    # TODO: Loop through `records` and print each student's details.
-    pass
+
+    if not records:
+        print("No student records found.")
+        return
+
+    for record in records:
+        print("\nStudent ID:", record[0])
+        print("Full Name:", record[1])
+        print("Course/Section:", record[2])
+        print("General Average:", record[3])
 
 
 def search_by_id(records):
@@ -56,18 +89,60 @@ def search_by_id(records):
     Searches for a student record by Student ID.
     """
     print("\n--- Search Student by ID ---")
-    # TODO: Prompt for Student ID and display matching record or not-found message.
-    pass
+
+    student_id = input("Enter Student ID to search: ").strip()
+
+    for record in records:
+        if record[0] == student_id:
+            print("\nStudent Found!")
+            print("Student ID:", record[0])
+            print("Full Name:", record[1])
+            print("Course/Section:", record[2])
+            print("General Average:", record[3])
+            return
+
+    print("Student ID not found.")
 
 
 def update_student(records):
     """
-    Updates an existing student's information and saves changes to students.txt.
+    Updates an existing student's information.
     """
     print("\n--- Update Student Record ---")
-    # TODO: Find student by ID, update fields (with ValueError handling for average),
-    #       and call save_records(records).
-    pass
+
+    student_id = input("Enter Student ID to update: ").strip()
+
+    for record in records:
+        if record[0] == student_id:
+
+            print("\nStudent Found!")
+            print("Leave a field blank to keep the current value.")
+
+            new_name = input("Enter New Full Name: ").strip()
+            new_section = input("Enter New Course/Section: ").strip()
+            new_average = input("Enter New General Average: ").strip()
+
+            if new_name:
+                record[1] = new_name
+
+            if new_section:
+                record[2] = new_section
+
+            if new_average:
+                try:
+                    average = float(new_average)
+                    record[3] = str(average)
+
+                except ValueError:
+                    print("Invalid average. Update cancelled.")
+                    return
+
+            save_records(records)
+
+            print("Student record updated successfully!")
+            return
+
+    print("Student ID not found.")
 
 
 def show_menu():
@@ -92,15 +167,20 @@ def main():
 
         if choice == "1":
             add_student(records)
+
         elif choice == "2":
             display_all(records)
+
         elif choice == "3":
             search_by_id(records)
+
         elif choice == "4":
             update_student(records)
+
         elif choice == "5":
             print("Exiting program.")
             break
+
         else:
             print("Invalid choice. Please enter a number from 1 to 5.")
 
