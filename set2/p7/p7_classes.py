@@ -103,7 +103,7 @@ def main():
 
     # Update the information of one student
     student2.update_info(
-        name="Juan Dela Cruz",
+        name="Juan De Guzman",
         grade=92
     )
 

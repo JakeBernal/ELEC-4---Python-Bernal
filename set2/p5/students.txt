@@ -1,1 +1,3 @@
 4753|Noel Jake Bernal|IV BSIT A|90.0
+0975|Raul Batombakal|IV BSIT B|88.0
+0598|John Doe|III BSIT c|94.0
